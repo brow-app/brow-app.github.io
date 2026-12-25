@@ -119,7 +119,10 @@ html{scroll-behavior:auto}
 /* After the story */
 #after{background:#141518;color:#f5f6f9;--ink:#f5f6f9;--inv:#1b1c20;--g:.12;color-scheme:dark}
 .in{max-width:1180px;margin:auto;padding:clamp(56px,9vw,120px) max(24px,4vw)}
-.in+.in{padding-top:0}#after h2{font-size:clamp(34px,4.6vw,56px)}
+.in+.in{padding-top:0}#after{overflow-anchor:none}#install[hidden]{display:none}#install[hidden]+.in{padding-top:clamp(56px,9vw,120px)}#install h2{outline:0}#install{padding-top:max(clamp(56px,9vw,120px),calc(92px + env(safe-area-inset-top)))}
+.got{display:flex;align-items:center;gap:12px;width:fit-content;margin:0 0 30px;padding:11px 20px 11px 16px;border-radius:26px;background:#212228;box-shadow:inset 0 0 0 1px rgba(255,255,255,.13);font-size:16px;line-height:1.4}.got[hidden]{display:none}.got svg{width:20px;height:20px;flex:none;color:#f5f6f9}#after .got a{color:#f5f6f9;font-weight:600;text-underline-offset:3px;white-space:nowrap}
+.veil{position:fixed;inset:0;z-index:40;background:#141518;pointer-events:none}
+#after h2{font-size:clamp(34px,4.6vw,56px)}
 #after p,#after li{color:#b9bbc4}#after strong{color:#f5f6f9;font-weight:600}
 .lead{font-size:19px;margin-top:14px;max-width:36em}
 .steps{list-style:none;padding:0;margin-top:44px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
@@ -172,7 +175,8 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 26px;padding:22px 0 14px;border-t
  <h2>Give brow a try.</h2><p>Free and open source. For Macs with Apple silicon and macOS 26 or later.</p><div class="go"><a class="big get" href="https://github.com/brow-app/brow/releases" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11.5M7 10.4l5 5 5-5M4.5 20.5h15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Download for Mac</a></div></div></section>
 
 <div id="after">
- <section class="in" id="install"><h2>Opening it the first time</h2><p class="lead">brow isn’t signed with a paid Apple developer ID, so your Mac is careful with it the first time. Four short steps and you’re in.</p>
+ <section class="in" id="install"><p class="got" role="status" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11.5M7 10.4l5 5 5-5M4.5 20.5h15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Your download should start by itself. Nothing happening? <a href="https://github.com/brow-app/brow/releases">Download it here</a></span></p>
+  <h2 tabindex="-1">Opening it the first time</h2><p class="lead">brow isn’t signed with a paid Apple developer ID, so your Mac is careful with it the first time. Four short steps and you’re in.</p>
   <ol class="steps">
    <li><div class="pic" aria-hidden="true"><div class="drag"><img src="icon.svg" alt="" width="86" height="86"><svg viewBox="0 0 40 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h32M27 3l8 7-8 7"/></svg><div class="fold">A</div></div></div><h3>Drag it over</h3>Open the download and drag brow into Applications.</li>
    <li><div class="pic" aria-hidden="true"><div class="box"><b>“brow” Not Opened</b><span class="on">Done</span><span>Move to Bin</span></div></div><h3>Click Done</h3>Open brow. Your Mac says it can’t check it. Click <strong>Done</strong>, not Move to Bin.</li>
@@ -196,7 +200,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 26px;padding:22px 0 14px;border-t
    <li><strong>Apple silicon only</strong>, with macOS 26 or later.</li></ul></div>
  </section>
  <footer><div class="plug"><a class="me" href="https://www.instagram.com/efekaksa/" target="_blank" rel="noopener" aria-label="Made by @efekaksa, on Instagram"><span class="cap"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="ig" gradientUnits="userSpaceOnUse" x1="3" y1="24" x2="21" y2="0"><stop stop-color="#feda75"/><stop offset=".28" stop-color="#fa7e1e"/><stop offset=".6" stop-color="#e8357f"/><stop offset="1" stop-color="#b65be0"/></linearGradient></defs><g fill="none" stroke="url(#ig)" stroke-width="2.16"><rect x="1.08" y="1.08" width="21.84" height="21.84" rx="5.9"/><circle cx="12" cy="12" r="5.08"/></g><circle cx="18.41" cy="5.59" r="1.44" fill="#c95ad0"/></svg><span>Made by <b>@efekaksa</b></span></span></a></div>
- <nav aria-label="Links"><a href="https://github.com/brow-app/brow" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/brow-app/brow/releases" target="_blank" rel="noopener">All versions</a><a href="https://github.com/brow-app/brow/issues" target="_blank" rel="noopener">Report a problem</a><a href="https://x.com/brow_app" target="_blank" rel="noopener">@brow_app</a></nav>
+ <nav aria-label="Links"><a href="https://github.com/brow-app/brow" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/brow-app/brow/releases" target="_blank" rel="noopener">All versions</a><a href="#install" class="how">Opening brow the first time</a><a href="https://github.com/brow-app/brow/issues" target="_blank" rel="noopener">Report a problem</a><a href="https://x.com/brow_app" target="_blank" rel="noopener">@brow_app</a></nav>
  <p>brow is built on <a href="https://github.com/imputnet/helium" target="_blank" rel="noopener">Helium</a>, ungoogled-chromium and Chromium, with ideas and code from <a href="https://github.com/crabrowser/cra" target="_blank" rel="noopener">Cra</a> and <a href="https://github.com/ardia-browser/ardia" target="_blank" rel="noopener">Ardia</a>. It is an independent project, not made by or connected to The Browser Company, Helium or Google. Everything you saw was recorded in brow itself; only the websites are made up. GPL-3.0.</p></footer>
 </div>
 </main>
@@ -222,7 +226,19 @@ function send(a){const nav=navigator,can=nav.share||nav.clipboard;if(!a.classLis
  e.addEventListener('click',()=>{const l={title:'brow, a calm browser for your Mac',url:'https://brow-app.github.io/'};if(nav.share)nav.share(l).catch(()=>{});else nav.clipboard.writeText(l.url).then(()=>{label('Link copied');clearTimeout(back);back=setTimeout(label,1800,name)},()=>{})});a.replaceWith(e)}
 for(const a of document.querySelectorAll('.get')){if(mac){a.href=DMG;a.removeAttribute('target')}else send(a)
  // the download starts, and the page shows how to open it
- if(mac)a.addEventListener('click',()=>setTimeout(()=>document.getElementById('install').scrollIntoView(),500))}
+ if(mac)a.addEventListener('click',()=>setTimeout(steps,450,true))}
+// How to open brow the first time: only shown after a click on Download, from the link at the bottom, or at #install
+{const s=document.getElementById('install');s.hidden=true;s.querySelector('.got a').href=DMG;
+ if(location.hash==='#install')addEventListener('load',()=>setTimeout(steps,60,false));
+ document.querySelector('.how').addEventListener('click',e=>{e.preventDefault();steps(false)})}
+function steps(loading){const s=document.getElementById('install'),head=s.querySelector('h2'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(s.hidden){const y=s.nextElementSibling.getBoundingClientRect().top;s.hidden=false;if(y<0)scrollBy(0,s.offsetHeight)} // what you're looking at stays where it is
+ if(loading)s.querySelector('.got').hidden=false;
+ const go=how=>{s.scrollIntoView({behavior:how});head.focus({preventScroll:true})};
+ if(calm)return go('auto');if(Math.abs(s.getBoundingClientRect().top)<innerHeight*2.2)return go('smooth');
+ // far away: a short fade instead of racing through the whole page
+ const v=document.createElement('div');v.className='veil';document.body.append(v);
+ v.animate({opacity:[0,1]},{duration:200,easing:'ease-out',fill:'forwards'}).onfinish=()=>{go('auto');v.animate({opacity:[1,0]},{duration:420,delay:60,easing:'ease-in-out',fill:'both'}).onfinish=()=>v.remove()}}
 
 const C={"t":5.883,"c":[["acd2f2","9ebbf0"],["acd2f2","9ebbf0"],["acd2f2","9ebbf0"],["acd2f2","9ebbf0"],["acd2f2","9ebbf0"],["acd2f2","9ebbf0"],["acd2f2","9ebcf0"],["acd3f2","9ebcf0"],["add3f2","9ebcf0"],["add3f3","9ebbf1"],["add3f3","9ebbf1"],["add3ef","a0beee"],["b4ddda","a6d1da"],["b8e5c8","ace1cb"],["b8e5c8","ade1ca"],["b8e5c8","ade1ca"],["b8e5c8","ade1ca"],["b8e5c8","ade1ca"],["b8e5c8","ade1ca"],["b8e5c8","ade1ca"],["b8e5c8","ade1ca"],["b8e5c8","ade1ca"],["b8e5c8","ade1ca"],["b8e5c8","ade1ca"],["b8e5c8","ade1ca"],["bde4c7","b3e1c5"],["dae0ba","d0e3b1"],["efdbae","e9e39f"],["f1dcad","ebe39f"],["f1dcad","ebe49f"],["f1dcad","ebe49f"],["f1dcad","ebe49f"],["f1dcad","ebe49f"],["f1dcad","ebe49f"],["f1dcad","ebe49f"],["f1dcad","ebe49f"],["f1dcad","ebe49f"],["f1dcad","ebe49f"],["f1dcad","ebe49f"],["f1dcad","ebe4a0"],["f1d9ad","ede29f"],["f1d5ac","f1df9f"],["f0d4ad","f1de9f"],["f0d4ad","f1de9f"],["f0d4ad","f1de9f"],["f0d4ad","f1de9f"],["f0d4ad","f1de9f"],["f0d4ad","f1de9f"],["f0d4ad","f1de9f"],["f0d4ad","f1de9f"],["f0d4ad","f1de9f"],["f0d4ad","f1de9f"],["e6d5b9","e2daad"],["bfd4df","b4c6db"],["add3f3","9fbcf1"],["add3f3","9fbcf1"],["add3f3","9fbcf1"],["acd2f3","9ebcf1"],["acd2f2","9ebbf0"]]};
 const $=s=>document.querySelector(s),D=document.documentElement,still=matchMedia('(prefers-reduced-motion: reduce)');
