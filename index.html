@@ -75,8 +75,12 @@ html{scroll-behavior:auto}
 #hero{padding:clamp(120px,20vh,200px) 40px 60px;text-align:center}#hero h1{font-size:clamp(44px,8vw,92px)}#hero p{font-size:clamp(17px,1.6vw,21px);margin:16px 0 28px;opacity:.76}#hero .go{justify-content:center}
 #colors{text-align:center;padding:30px 24px 0}#colors h2{font-size:clamp(34px,5vw,66px)}#colors p{font-size:clamp(17px,1.5vw,21px);opacity:.76;margin-top:14px}
 .win{max-width:1080px;margin:0 auto;padding:40px 24px 90px}
-.play #story{position:relative;height:196vh;height:calc(100lvh + 96vh)}
-.play #stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}
+/* Safari colors the strips behind its clock and toolbar once, after whatever sticks to the edge and is as big as the screen, and never again.
+   So what sticks is 200px taller than the screen (the next section lies over the rest), and the page itself shows in both strips */
+.play #story{position:relative;height:calc(196vh + 200px);height:calc(100lvh + 96vh + 200px);background:var(--a)}
+.play #hold{position:sticky;top:0;height:calc(100vh + 200px);height:calc(100lvh + 200px);background:linear-gradient(var(--a),var(--a)) 0 0/100% 50% no-repeat var(--b)}
+.play #stage{position:relative;height:100vh;height:100lvh;overflow:hidden;background:linear-gradient(var(--a),transparent 12%),linear-gradient(160deg,var(--a),var(--b))}
+.play #clear{margin-top:-201px}
 .play .shell{display:block;position:absolute;left:0;top:0;overflow:hidden;will-change:transform}
 .shade{position:absolute;inset:0;border-radius:inherit}.shell .page{position:absolute;top:0;bottom:0;right:0;background:#fff}
 .play .face{display:block;position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
@@ -137,14 +141,14 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 26px;padding:22px 0 14px;border-t
 <body>
 <main>
 <header class="bar"><a class="logo glass" href="#top" aria-label="brow, back to the start"><svg viewBox="250 420 550 320" aria-hidden="true"><path d="M288 686C340 560 470 470 586 462C650 458 715 485 760 530" fill="none" stroke="currentColor" stroke-width="72" stroke-linecap="round"/></svg>brow</a><span class="pair"><a class="hub" href="https://github.com/brow-app/brow" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M 12 0.297 C 5.37 0.297 0 5.67 0 12.297 C 0 17.6 3.438 22.097 8.205 23.682 C 8.805 23.795 9.025 23.424 9.025 23.105 C 9.025 22.82 9.015 22.065 9.01 21.065 C 5.672 21.789 4.968 19.455 4.968 19.455 C 4.422 18.07 3.633 17.7 3.633 17.7 C 2.546 16.956 3.717 16.971 3.717 16.971 C 4.922 17.055 5.555 18.207 5.555 18.207 C 6.625 20.042 8.364 19.512 9.05 19.205 C 9.158 18.429 9.467 17.9 9.81 17.6 C 7.145 17.3 4.344 16.268 4.344 11.67 C 4.344 10.36 4.809 9.29 5.579 8.45 C 5.444 8.147 5.039 6.927 5.684 5.274 C 5.684 5.274 6.689 4.952 8.984 6.504 C 9.944 6.237 10.964 6.105 11.984 6.099 C 13.004 6.105 14.024 6.237 14.984 6.504 C 17.264 4.952 18.269 5.274 18.269 5.274 C 18.914 6.927 18.509 8.147 18.389 8.45 C 19.154 9.29 19.619 10.36 19.619 11.67 C 19.619 16.28 16.814 17.295 14.144 17.59 C 14.564 17.95 14.954 18.686 14.954 19.81 C 14.954 21.416 14.939 22.706 14.939 23.096 C 14.939 23.411 15.149 23.786 15.764 23.666 C 20.565 22.092 24 17.592 24 12.297 C 24 5.67 18.627 0.297 12 0.297"/></svg><span><b>GitHub</b></span></a><a class="hub tw" href="https://x.com/brow_app" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg><span><b>Twitter</b></span></a></span><a class="dl glass get" href="https://github.com/brow-app/brow/releases" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11.5M7 10.4l5 5 5-5M4.5 20.5h15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Download</a></header>
-<div id="story"><div id="stage">
+<div id="story"><div id="hold"><div id="stage">
  <div class="shell"><div class="shade"></div></div>
  <svg class="face" aria-hidden="true"></svg>
  <div class="shell over"><div class="page"></div></div>
  <section id="hero"><h1><span class="br">For everyone</span> who misses Arc.</h1><p>brow is a calm browser for your Mac, built on Helium.</p><div class="go"><a class="big get" href="https://github.com/brow-app/brow/releases" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11.5M7 10.4l5 5 5-5M4.5 20.5h15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Download for Mac</a></div></section>
  <section id="colors"><h2>It wears the colors of every page.</h2><p>And so does this website.</p></section>
  <div class="win"><div class="v whole"><video data-n="colors" poster="stills/colors.webp" muted playsinline preload="none" aria-label="brow's sidebar takes on the color of each website"></video></div></div>
-</div></div>
+</div></div></div>
 
 <section class="f" id="clear"><div class="wrap side"><div class="t rise"><h2><span class="br">Keep the good ones.</span> <span class="dim">Clear the rest.</span></h2><p>Saved tabs and folders stay above the line. One click closes everything below it.</p></div><div class="v rise c"><video data-n="clear" poster="stills/clear.webp" muted playsinline preload="none" aria-label="One click on Clear closes the tabs below the line"></video></div></div></section>
 <section class="f" id="spaces"><div class="wrap side r"><div class="t rise"><h2>A Space for every side of you.</h2><p>Its own tabs, its own colors, its own sign-ins. Swipe with two fingers to switch.</p></div><div class="v rise c"><video data-n="spaces" poster="stills/spaces.webp" muted playsinline preload="none" aria-label="Swiping from one Space to the next"></video></div></div></section>
@@ -235,7 +239,7 @@ of('search').addEventListener('timeupdate',()=>{const v=of('search');if(v.curren
 
 // The bar's text follows what is under it, and the browser takes the color at the top of the page
 const parts=[...document.querySelectorAll('.f'),$('#after')];let under_=null,last='';
-const color=h=>{if(h!==last)theme.content=last=h},css=e=>getComputedStyle(e).getPropertyValue('--c').trim();
+const color=h=>{if(h!==last)root.backgroundColor=theme.content=last=h},css=e=>getComputedStyle(e).getPropertyValue('--c').trim();
 function ink(){const e=under_;const d=e&&(e.id==='library'||e.id==='end'||e.id==='after'||e===search&&search.classList.contains('on'));bar.classList.toggle('night_',!!d);D.classList.toggle('past',scrollY>H*.8);
  if(e)color(e.id==='after'?'#141518':e===search?(d?'#3d4263':'#bfc7f3'):css(e))}
 {const o=new IntersectionObserver(l=>{for(const e of l){if(e.isIntersecting)under_=e.target;else if(under_===e.target&&e.boundingClientRect.top>0)under_=parts[parts.indexOf(e.target)-1]||null}ink()},{rootMargin:'-38px 0px -92% 0px'});for(const p of parts)o.observe(p)}
