@@ -110,6 +110,8 @@ html{scroll-behavior:auto}
  .bar{left:20px;right:20px}.play #hero{left:24px;right:24px;bottom:calc(46px*var(--k))}.play #hero h1{font-size:calc(47px*var(--k))}
  .play #colors{left:24px;right:24px;top:calc(100px*var(--k));text-align:left}.play #colors h2{font-size:calc(42px*var(--k))}
 }
+@media (max-aspect-ratio:4/5){.play .win .v{border-radius:var(--rw)}}
+@media (max-aspect-ratio:4/5) and (max-width:620px){.play .win,.play .win .v{width:760px}.play .win video{object-position:0 0}}
 @media (max-width:820px){
  .wrap{padding:0 24px}.side,.side.r,.side.w{grid-template-columns:minmax(0,1fr);gap:32px}.side.r .t{order:0}.row{display:block}.row p{margin-top:14px}
  .f h2,.side h2{font-size:clamp(36px,10vw,56px)}.mid{text-align:left}
@@ -302,10 +304,11 @@ function ink(){const e=under_;const d=e&&(e.id==='library'||e.id==='end'||e.id==
 
 // The opening, measured in screens: the face turns into the window, then the page scrolls on as usual
 const OPEN=.03,FULL=.88,HOLD=.96;
-const wide=matchMedia('(max-aspect-ratio:4/5)');let phone,W,SH,k,ox,oy;
-const M=[(1440-1180*.86)/2,204,.86],P0=[18,318,.62];
-const cam=()=>{const c=phone?P0:M;return[ox+c[0]*k,oy+c[1]*k,c[2]*k]};
-function size(){H=innerHeight;phone=wide.matches;const st=$('#stage');W=st.clientWidth;SH=st.clientHeight;k=phone?Math.min(W/390,SH/844):Math.min(W/1440,SH/900);ox=(W-(phone?390:1440)*k)/2;oy=phone?0:(SH-900*k)/2;D.style.setProperty('--k',k);D.style.setProperty('--ox',ox+'px');D.style.setProperty('--oy',oy+'px');face.setAttribute('viewBox',`0 0 ${W} ${SH}`);cur=-1;wake()}
+const wide=matchMedia('(max-aspect-ratio:4/5)');let phone,W,SH,k,ox,oy,ww_=1180;
+// On a phone the window is a card between the margins, like the other clips: its left part (760 of 1180), or all of it on a tablet
+const M=[(1440-1180*.86)/2,204,.86],slim=matchMedia('(max-aspect-ratio:4/5) and (max-width:620px)');
+const cam=()=>{if(!phone)return[ox+M[0]*k,oy+M[1]*k,M[2]*k];const y=318*k,z=Math.min((W-48)/ww_,(SH-y-24)/720);return[(W-ww_*z)/2,y,z]};
+function size(){H=innerHeight;phone=wide.matches;ww_=slim.matches?760:1180;const st=$('#stage');W=st.clientWidth;SH=st.clientHeight;k=phone?Math.min(W/390,SH/844):Math.min(W/1440,SH/900);ox=(W-(phone?390:1440)*k)/2;oy=phone?0:(SH-900*k)/2;D.style.setProperty('--k',k);D.style.setProperty('--ox',ox+'px');D.style.setProperty('--oy',oy+'px');D.style.setProperty('--rw',18/cam()[2]+'px');face.setAttribute('viewBox',`0 0 ${W} ${SH}`);cur=-1;wake()}
 
 // The face, drawn on 800 x 800, and where each part of it goes in the window (1180 x 720)
 const face=$('.face'),NS='http://www.w3.org/2000/svg',mk=(t,a={})=>{const e=document.createElementNS(NS,t);for(const i in a)e.setAttribute(i,a[i]);return face.appendChild(e)};
@@ -326,7 +329,7 @@ function drawFace(t,f,w,look){
  quad(P.mouth,m,[288,560],[400,606],[528,528],68,[24,500],[130,500],[236,500],36,look.tab);
  // from level to raised
  quad(P.right,r,[mix(448,432,l)+swing,mix(264,216,l)],[mix(516,532,l)+swing,mix(232,118,l)],[mix(584,608,l)+swing,mix(264,200,l)],60,[12,429],[105,429],[198,429],1.2,look.line);
- const ww=mix(f.d,1180*w[2],h),hh=mix(f.d,720*w[2],h),rr=mix(f.d/2,17*w[2],soft(0,.8,t));
+ const ww=mix(f.d,ww_*w[2],h),hh=mix(f.d,720*w[2],h),rr=mix(f.d/2,phone?18:17*w[2],soft(0,.8,t));
  face.style.clipPath=t>0&&t<1?`inset(${o[1]}px ${W-o[0]-ww}px ${SH-o[1]-hh}px ${o[0]}px round ${rr}px)`:'';
  for(const s of[under,over]){s.style.transform=`translate3d(${o[0]}px,${o[1]}px,0)`;s.style.width=ww+'px';s.style.height=hh+'px';s.style.borderRadius=rr+'px'}
  under.style.overflow='visible';shade.style.background=rgb(mc([142,142,147],look.side,sm(.1,.9,t)));shade.style.boxShadow=`0 ${34*k}px ${80*k}px ${-10*k}px rgba(20,24,50,.3)`;
