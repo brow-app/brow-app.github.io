@@ -202,8 +202,8 @@ const mouse=f=>e=>{if(e.pointerType==='mouse')f()};
 b.addEventListener('pointerenter',mouse(()=>go(1,K[1].to,1)));a.addEventListener('pointerenter',mouse(()=>go(1,1,1)));p.addEventListener('pointerenter',()=>clearTimeout(late));
 p.addEventListener('pointerleave',()=>{clearTimeout(late);late=setTimeout(go,90,0,0,0)});
 p.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))go(1,1,1)});p.addEventListener('focusout',()=>{if(!p.matches(':hover'))go(0,0,0)});p.go=go}
-const hubIcon=document.querySelector('.hub svg').outerHTML;const mac=/Mac/.test(navigator.platform)&&navigator.maxTouchPoints<2;
-for(const a of document.querySelectorAll('.get')){if(mac){a.href=DMG;a.removeAttribute('target')}else{a.href='https://github.com/brow-app/brow';if(a.classList.contains('big')){a.innerHTML=hubIcon+'See it on GitHub'}else a.remove()}
+const mac=/Mac/.test(navigator.platform)&&navigator.maxTouchPoints<2;
+for(const a of document.querySelectorAll('.get')){if(mac){a.href=DMG;a.removeAttribute('target')}else (a.closest('.go')||a).remove()
  // the download starts, and the page shows how to open it
  if(mac)a.addEventListener('click',()=>setTimeout(()=>document.getElementById('install').scrollIntoView(),500))}
 
