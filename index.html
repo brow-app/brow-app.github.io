@@ -203,7 +203,12 @@ b.addEventListener('pointerenter',mouse(()=>go(1,K[1].to,1)));a.addEventListener
 p.addEventListener('pointerleave',()=>{clearTimeout(late);late=setTimeout(go,90,0,0,0)});
 p.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))go(1,1,1)});p.addEventListener('focusout',()=>{if(!p.matches(':hover'))go(0,0,0)});p.go=go}
 const mac=/Mac/.test(navigator.platform)&&navigator.maxTouchPoints<2;
-for(const a of document.querySelectorAll('.get')){if(mac){a.href=DMG;a.removeAttribute('target')}else (a.closest('.go')||a).remove()
+// brow only runs on a Mac: anywhere else the big button sends the link there (AirDrop, a message...), or copies it where nothing can be shared
+function send(a){const nav=navigator,can=nav.share||nav.clipboard;if(!a.classList.contains('big')||!can)return (a.closest('.go')||a).remove();
+ const e=document.createElement('button'),label=t=>e.lastChild.data=t,name=nav.share?'Send to your Mac':'Copy the link';let back=0;e.type='button';e.className='big';
+ e.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14.5V3M7.6 7.2L12 2.8l4.4 4.4M8 10.2H6.6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h10.8a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2H16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> ';label(name);
+ e.addEventListener('click',()=>{const l={title:'brow, a calm browser for your Mac',url:'https://brow-app.github.io/'};if(nav.share)nav.share(l).catch(()=>{});else nav.clipboard.writeText(l.url).then(()=>{label('Link copied');clearTimeout(back);back=setTimeout(label,1800,name)},()=>{})});a.replaceWith(e)}
+for(const a of document.querySelectorAll('.get')){if(mac){a.href=DMG;a.removeAttribute('target')}else send(a)
  // the download starts, and the page shows how to open it
  if(mac)a.addEventListener('click',()=>setTimeout(()=>document.getElementById('install').scrollIntoView(),500))}
 
