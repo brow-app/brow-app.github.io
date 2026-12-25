@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>brow, a calm browser for your Mac</title>
+<meta name="description" content="For everyone who misses Arc. brow is a calm, free and open source browser for your Mac, built on Helium.">
+<!-- The page has its own dark look, so Dark Reader leaves it alone -->
+<meta name="darkreader-lock">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3f4f7">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://brow-app.github.io/">
+<meta property="og:title" content="brow">
+<meta property="og:description" content="For everyone who misses Arc. A calm browser for your Mac, built on Helium.">
+<meta property="og:image" content="https://brow-app.github.io/share.png">
+<meta property="og:url" content="https://brow-app.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@brow_app">
+<!-- brow's website. Copyright 2026 The brow Authors. GPL-3.0. No tracking, nothing loaded from anywhere else. -->
+<style>
+:root{--a:#f3f4f7;--b:#d2d5dc;--ink:#1b1c20;--inv:#fff;--g:.38;--k:1;color-scheme:light}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{background:#141518;-webkit-text-size-adjust:100%}
+body{font:17px/1.5 -apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-.011em}
+a{color:inherit}button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid #0a84ff;outline-offset:3px}
+h1,h2{font-weight:700;letter-spacing:-.034em;line-height:1.02;text-wrap:balance}
+.glass{background:rgba(255,255,255,var(--g));box-shadow:inset 0 0 0 .7px rgba(255,255,255,.55),inset 0 1px 1px rgba(255,255,255,.6),0 5px 18px rgba(20,24,50,.12);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6)}
+.big{min-height:54px;padding:0 27px;font-size:18px;font-weight:600;border-radius:99px;display:inline-flex;align-items:center;text-decoration:none;background:var(--ink);color:var(--inv);transition:transform .18s cubic-bezier(.2,.8,.3,1)}
+.big.glass{background:rgba(255,255,255,var(--g));color:var(--ink)}.big:active{transform:scale(.965)}
+.go{display:flex;flex-wrap:wrap;gap:8px}
+.note{font-size:14px;opacity:.62;margin-top:16px}
+
+/* Ordinary sections: the ground is one long run of the colors brow's sidebar has in each clip */
+html{scroll-behavior:auto}
+.f{position:relative;padding:clamp(70px,14vh,150px) 0;background:linear-gradient(180deg,var(--p),var(--c) 45%);color:#1b1c20}
+.wrap{max-width:1240px;margin:auto;padding:0 40px;position:relative}
+.f h2{font-size:clamp(36px,4.9vw,68px)}.f p{font-size:clamp(17px,1.5vw,21px);line-height:1.42;margin-top:16px;max-width:27em;opacity:.76}
+.side{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(36px,5vw,80px);align-items:center}
+.side.r{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.side.r .t{order:2}.side.w{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}.side h2{font-size:clamp(36px,4.3vw,60px)}.side.w h2{font-size:clamp(34px,3.5vw,50px)}
+.mid{text-align:center}.mid p{margin-left:auto;margin-right:auto}.mid .v{margin:clamp(32px,5vh,54px) auto 0;max-width:min(1080px,122vh)}
+.row{display:flex;justify-content:space-between;align-items:end;gap:40px;margin:0 auto clamp(30px,5vh,48px);max-width:min(1080px,122vh)}.row h2{flex:none;max-width:100%}.row p{max-width:21em;margin:0 0 8px}.row+.v{margin:auto;max-width:min(1080px,122vh)}
+.v{position:relative;aspect-ratio:1180/720;border-radius:1.44%/2.36%;overflow:hidden;background:#fff;box-shadow:0 0 0 .8px rgba(0,0,0,.16),0 34px 80px -10px rgba(20,24,50,.32),0 8px 22px rgba(20,24,50,.12)}
+.v.c{aspect-ratio:760/720;border-radius:2.24%/2.36%}
+.v video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+.br{display:block}.dim{opacity:.5}
+#clear{margin-top:-1px;position:relative;--p:var(--b);--c:#a5c6f2}#spaces{--p:#a5c6f2;--c:#f2cca9}#split{--p:#f2cca9;--c:#bbbdf4}#peek{--p:#bbbdf4;--c:#b3e3c9}#boosts{--p:#b3e3c9;--c:#b0e2ca}
+#search{background:linear-gradient(180deg,#b0e2ca,#bfc7f3 34%,#bfc7f3 72%,#3d4263)}#library{--p:#3d4263;--c:#23263c;color:#f5f6f9}#end{--p:#23263c;--c:#141518;color:#f5f6f9;--ink:#f5f6f9;--inv:#1b1c20;--g:.14}
+#library .v,#search .v{background:#19191b}
+#night{z-index:1;position:absolute;inset:0;padding:inherit;background:linear-gradient(180deg,#3d4263,#343856 60%,#3d4263);color:#f5f6f9;clip-path:circle(0 at 50% 50%);visibility:hidden}
+#night .v{visibility:hidden}#search .wrap .v{z-index:2}
+.on #night{visibility:visible;clip-path:circle(150% at var(--x) var(--y));transition:clip-path 1.15s cubic-bezier(.5,0,.25,1)}
+#end{text-align:center}#end h2{font-size:clamp(44px,6.2vw,88px)}#end p{margin:16px auto 28px;max-width:40em}#end .go{justify-content:center}
+.toy{position:relative;width:min(300px,56vw);margin:0 auto 26px}.goo{position:absolute;inset:0;width:100%;height:100%;visibility:hidden;border-radius:50%;cursor:pointer}.melted .goo{visibility:visible}.melted .mini{visibility:hidden}
+.faces{display:none}.play .faces{display:grid;grid-template-columns:repeat(12,44px);gap:8px;justify-content:center;margin:0 auto 40px}.faces button{width:44px;height:44px;padding:3px;border:0;border-radius:50%;background:none;cursor:pointer;box-shadow:0 0 0 2px transparent;transition:box-shadow .2s,transform .25s cubic-bezier(.3,1.5,.5,1)}
+.faces canvas{display:block;width:38px;height:38px;border-radius:50%;background:#8e8e93}.faces button[aria-pressed=true]{box-shadow:0 0 0 2px rgba(245,246,249,.85)}.faces button:focus-visible{outline:2px solid #6f8bff;outline-offset:4px}.faces button:active{transform:scale(.92)}@media (hover:hover){.faces button:hover{transform:scale(1.12)}.faces button:active{transform:scale(.96)}}
+@media (max-width:720px){.play .faces{grid-template-columns:repeat(6,44px);gap:10px}}
+.mini{width:100%;display:block;overflow:visible}.mini rect{transform-box:fill-box;transform-origin:center}.play .mini circle{cursor:pointer}.mini g{pointer-events:none}
+.play .rise{transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .7s}.play .f:not(.shown) .rise{opacity:0;transform:translateY(46px)}
+
+/* The bar */
+.bar{position:fixed;z-index:9;left:28px;right:28px;top:max(18px,env(safe-area-inset-top));display:flex;justify-content:space-between;align-items:center;pointer-events:none;color:var(--ink)}
+.bar.night_{--ink:#f5f6f9;--g:.14}.bar a{pointer-events:auto}
+.logo{display:flex;gap:8px;align-items:center;height:40px;padding:0 15px 0 12px;margin-left:-12px;border-radius:99px;font-size:19px;font-weight:650;letter-spacing:-.03em;text-decoration:none}.logo svg{width:29px}
+.dl{height:40px;padding:0 17px;display:flex;align-items:center;font-size:15px;font-weight:590;border-radius:99px;text-decoration:none}
+.bar .glass{transition:background .3s,box-shadow .3s,opacity .3s}
+.hub svg{width:14px;height:14px}.dl svg{width:17px;height:17px;margin:0 7px 0 -3px}.hub{display:flex;align-items:center;gap:6px;height:30px;padding:0 12px 0 9px;margin:0 auto 0 8px;border-radius:99px;font-size:13px;font-weight:600;letter-spacing:-.01em;text-decoration:none;transition:background .3s,box-shadow .3s}
+.bar .hub,.bar .glass{background:rgba(255,255,255,var(--g));box-shadow:inset 0 0 0 .7px rgba(255,255,255,.5),0 5px 18px rgba(20,24,50,.12);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6)}
+.play:not(.past) .dl{opacity:0;pointer-events:none}
+
+/* The opening. Without scripts or with Reduce Motion: just the headline, then the window */
+#stage{background:linear-gradient(160deg,var(--a),var(--b));color:var(--ink)}
+.shell,.face{display:none}.play #stage::before{content:"";position:absolute;inset:auto 0 0;height:26%;background:linear-gradient(transparent,var(--b))}
+#hero{padding:clamp(120px,20vh,200px) 40px 60px;text-align:center}#hero h1{font-size:clamp(44px,8vw,92px)}#hero p{font-size:clamp(17px,1.6vw,21px);margin:16px 0 28px;opacity:.76}#hero .go{justify-content:center}
+#colors{text-align:center;padding:30px 24px 0}#colors h2{font-size:clamp(34px,5vw,66px)}#colors p{font-size:clamp(17px,1.5vw,21px);opacity:.76;margin-top:14px}
+.win{max-width:1080px;margin:0 auto;padding:40px 24px 90px}
+.play #story{position:relative;height:196vh;height:calc(100lvh + 96vh)}
+.play #stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}
+.play .shell{display:block;position:absolute;left:0;top:0;overflow:hidden;will-change:transform}
+.shade{position:absolute;inset:0;border-radius:inherit}.shell .page{position:absolute;top:0;bottom:0;right:0;background:#fff}
+.play .face{display:block;position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.play .win{position:absolute;left:0;top:0;width:1180px;height:720px;max-width:none;margin:0;padding:0;transform-origin:0 0;visibility:hidden;will-change:transform}
+.play .win .v{width:1180px;height:720px}
+.play #hero,.play #colors{position:absolute;padding:0;visibility:hidden;will-change:transform,opacity}
+.play #hero{text-align:left;left:calc(var(--ox) + 72px*var(--k));bottom:calc(var(--oy) + 72px*var(--k))}
+.play #hero h1{font-size:calc(92px*var(--k))}.play #hero p{font-size:max(15.5px,calc(21px*var(--k)));margin:calc(16px*var(--k)) 0 calc(28px*var(--k))}.play #hero .go{justify-content:flex-start}
+.play #colors{left:16px;right:16px;top:calc(var(--oy) + 66px*var(--k))}.play #colors h2{font-size:calc(66px*var(--k))}.play #colors p{font-size:max(15.5px,calc(21px*var(--k)))}
+@media (max-aspect-ratio:4/5){
+ .bar{left:20px;right:20px}.play #hero{left:24px;right:24px;bottom:calc(46px*var(--k))}.play #hero h1{font-size:calc(47px*var(--k))}
+ .play #colors{left:24px;right:24px;top:calc(100px*var(--k));text-align:left}.play #colors h2{font-size:calc(42px*var(--k))}
+}
+@media (max-width:820px){
+ .wrap{padding:0 24px}.side,.side.r,.side.w{grid-template-columns:minmax(0,1fr);gap:32px}.side.r .t{order:0}.row{display:block}.row p{margin-top:14px}
+ .f h2,.side h2{font-size:clamp(36px,10vw,56px)}.mid{text-align:left}
+ .v:not(.c):not(.whole){aspect-ratio:1;border-radius:18px}.v.c{border-radius:18px}
+}
+
+/* After the story */
+#after{background:#141518;color:#f5f6f9;--ink:#f5f6f9;--inv:#1b1c20;--g:.12;color-scheme:dark}
+.in{max-width:1180px;margin:auto;padding:clamp(56px,9vw,120px) max(24px,4vw)}
+.in+.in{padding-top:0}#after h2{font-size:clamp(34px,4.6vw,56px)}
+#after p,#after li{color:#b9bbc4}#after strong{color:#f5f6f9;font-weight:600}
+.lead{font-size:19px;margin-top:14px;max-width:36em}
+.steps{list-style:none;padding:0;margin-top:44px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+@media (max-width:1080px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:38px 20px}}
+.steps li{font-size:17px}.steps h3{font-size:21px;letter-spacing:-.02em;color:#f5f6f9;margin:18px 0 4px}
+.pic{height:210px;border-radius:22px;background:linear-gradient(160deg,#34363f,#24262d);box-shadow:inset 0 0 0 .7px rgba(255,255,255,.13);display:grid;place-items:center;padding:18px;font-size:13.5px;line-height:1.35;color:#d6d8df}
+.pic .drag{display:flex;align-items:center;gap:14px}.pic .drag img{width:74px;height:74px}.pic .drag svg{width:32px}
+.fold{width:74px;height:58px;border-radius:4px 10px 10px 10px;background:linear-gradient(#7cc4f6,#4a9fe6);position:relative;display:grid;place-items:center;color:#fff;font-size:27px;font-weight:700}.fold::before{content:"";position:absolute;left:0;top:-8px;width:34px;height:12px;border-radius:6px 8px 0 0;background:#7cc4f6}
+.box{width:min(100%,236px);border-radius:18px;padding:16px;background:#3b3d46;box-shadow:0 14px 34px rgba(0,0,0,.35),inset 0 0 0 .7px rgba(255,255,255,.16);color:#f0f1f5}
+.box b{display:block;margin-bottom:12px;font-weight:600}.box span{display:block;text-align:center;border-radius:99px;padding:7px;background:#55575f;margin-top:7px}.box .on{background:#0a7aff;color:#fff}
+.box.row{display:flex;align-items:center;gap:10px;width:100%;max-width:290px;padding:14px 12px}.box.row b{margin:0;flex:1}.box.row span{margin:0;padding:7px 14px;white-space:nowrap}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,7vw,96px)}
+.two h2{font-size:clamp(28px,3.2vw,40px)!important}.two ul{padding:0;list-style:none;margin-top:22px}.two li{padding:14px 0;border-top:1px solid rgba(255,255,255,.12)}
+footer{max-width:1180px;margin:auto;padding:0 max(24px,4vw) max(48px,env(safe-area-inset-bottom));color:#9a9ca6;font-size:14.5px}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 26px;padding:22px 0 14px;border-top:1px solid rgba(255,255,255,.12)}footer nav a{color:#f5f6f9;text-decoration:none;min-height:44px;display:flex;align-items:center;font-size:16px}footer nav a:hover,#after p a:hover{text-decoration:underline}
+@media (max-width:760px){.steps,.two{grid-template-columns:minmax(0,1fr)}.steps{gap:38px}}
+</style>
+</head>
+<body>
+<main>
+<header class="bar"><a class="logo glass" href="#top" aria-label="brow, back to the start"><svg viewBox="250 420 550 320" aria-hidden="true"><path d="M288 686C340 560 470 470 586 462C650 458 715 485 760 530" fill="none" stroke="currentColor" stroke-width="72" stroke-linecap="round"/></svg>brow</a><a class="hub" href="https://github.com/brow-app/brow" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M 12 0.297 C 5.37 0.297 0 5.67 0 12.297 C 0 17.6 3.438 22.097 8.205 23.682 C 8.805 23.795 9.025 23.424 9.025 23.105 C 9.025 22.82 9.015 22.065 9.01 21.065 C 5.672 21.789 4.968 19.455 4.968 19.455 C 4.422 18.07 3.633 17.7 3.633 17.7 C 2.546 16.956 3.717 16.971 3.717 16.971 C 4.922 17.055 5.555 18.207 5.555 18.207 C 6.625 20.042 8.364 19.512 9.05 19.205 C 9.158 18.429 9.467 17.9 9.81 17.6 C 7.145 17.3 4.344 16.268 4.344 11.67 C 4.344 10.36 4.809 9.29 5.579 8.45 C 5.444 8.147 5.039 6.927 5.684 5.274 C 5.684 5.274 6.689 4.952 8.984 6.504 C 9.944 6.237 10.964 6.105 11.984 6.099 C 13.004 6.105 14.024 6.237 14.984 6.504 C 17.264 4.952 18.269 5.274 18.269 5.274 C 18.914 6.927 18.509 8.147 18.389 8.45 C 19.154 9.29 19.619 10.36 19.619 11.67 C 19.619 16.28 16.814 17.295 14.144 17.59 C 14.564 17.95 14.954 18.686 14.954 19.81 C 14.954 21.416 14.939 22.706 14.939 23.096 C 14.939 23.411 15.149 23.786 15.764 23.666 C 20.565 22.092 24 17.592 24 12.297 C 24 5.67 18.627 0.297 12 0.297"/></svg>GitHub</a><a class="dl glass get" href="https://github.com/brow-app/brow/releases" target="_blank" rel="noopener">Download</a></header>
+<div id="story"><div id="stage">
+ <div class="shell"><div class="shade"></div></div>
+ <svg class="face" aria-hidden="true"></svg>
+ <div class="shell over"><div class="page"></div></div>
+ <section id="hero"><h1><span class="br">For everyone</span> who misses Arc.</h1><p>brow is a calm browser for your Mac, built on Helium.</p><div class="go"><a class="big get" href="https://github.com/brow-app/brow/releases" target="_blank" rel="noopener">Download for Mac</a><a class="big glass" href="https://github.com/brow-app/brow" target="_blank" rel="noopener">GitHub</a></div></section>
+ <section id="colors"><h2>It wears the colors of every page.</h2><p>And so does this website.</p></section>
+ <div class="win"><div class="v whole"><video data-n="colors" poster="stills/colors.webp" muted playsinline preload="none" aria-label="brow's sidebar takes on the color of each website"></video></div></div>
+</div></div>
+
+<section class="f" id="clear"><div class="wrap side"><div class="t rise"><h2><span class="br">Keep the good ones.</span> <span class="dim">Clear the rest.</span></h2><p>Saved tabs and folders stay above the line. One click closes everything below it.</p></div><div class="v rise c"><video data-n="clear" poster="stills/clear.webp" muted playsinline preload="none" aria-label="One click on Clear closes the tabs below the line"></video></div></div></section>
+<section class="f" id="spaces"><div class="wrap side r"><div class="t rise"><h2>A Space for every side of you.</h2><p>Its own tabs, its own colors, its own sign-ins. Swipe with two fingers to switch.</p></div><div class="v rise c"><video data-n="spaces" poster="stills/spaces.webp" muted playsinline preload="none" aria-label="Swiping from one Space to the next"></video></div></div></section>
+<section class="f" id="split"><div class="wrap"><div class="row rise"><h2><span class="br">Side by side.</span> As many as you like.</h2><p>Drop a tab onto another. Add a third and the pages become a strip you glide along.</p></div><div class="v rise"><video data-n="split" poster="stills/split.webp" muted playsinline preload="none" aria-label="A tab dropped onto another opens both next to each other"></video></div></div></section>
+<section class="f" id="peek"><div class="wrap side w"><div class="t rise"><h2><span class="br">Peek at a link.</span> Keep your place.</h2><p>Close it and you’re right where you were. Or keep it as a tab.</p></div><div class="v rise"><video data-n="peek" poster="stills/peek.webp" muted playsinline preload="none" aria-label="A link opens as a card over the page it came from"></video></div></div></section>
+<section class="f" id="boosts"><div class="wrap mid"><div class="rise"><h2>Make any website yours.</h2><p>New colors, another font, and without the parts you don’t want.</p></div><div class="v rise"><video data-n="boosts" poster="stills/boosts.webp" muted playsinline preload="none" aria-label="A color wheel changes a website's colors and font"></video></div></div></section>
+<section class="f" id="search"><div class="wrap mid"><div class="rise"><h2>Just say what you want.</h2><p>Type “dark” and brow turns dark. This website too.</p></div><div class="v rise"><video data-n="search" poster="stills/search.webp" muted playsinline preload="none" aria-label="The word dark, typed into brow's search, turns brow dark"></video></div></div></section>
+<section class="f" id="library"><div class="wrap mid"><div class="rise"><h2>Nothing gets lost.</h2><p>Every download, picture, closed tab and Space, in one place.</p></div><div class="v rise"><video data-n="library" poster="stills/library.webp" muted playsinline preload="none" aria-label="The Library with downloads, pictures and Spaces"></video></div></div></section>
+<section class="f" id="end"><div class="wrap"><div class="toy"><svg class="mini" viewBox="0 0 800 800" aria-hidden="true"><circle cx="400" cy="400" r="400" fill="#8e8e93"/><g fill="none" stroke="#fff" stroke-linecap="round"><path class="flat" d="M216 264Q284 232 352 264" stroke-width="60"/><path class="up" d="M432 216Q532 118 608 200" stroke-width="60"/><path d="M288 560Q400 606 528 528" stroke-width="68"/></g><g class="eyes" fill="#fff"><rect x="252" y="320" width="72" height="112" rx="36"/><rect x="476" y="320" width="72" height="112" rx="36"/></g></svg><canvas class="goo"></canvas></div><div class="faces" role="group" aria-label="Pick a face"><button type="button" aria-label="Smile" aria-pressed="false"><canvas width="96" height="96"></canvas></button><button type="button" aria-label="Grin" aria-pressed="false"><canvas width="96" height="96"></canvas></button><button type="button" aria-label="Wink" aria-pressed="false"><canvas width="96" height="96"></canvas></button><button type="button" aria-label="Brow" aria-pressed="true"><canvas width="96" height="96"></canvas></button><button type="button" aria-label="Cool" aria-pressed="false"><canvas width="96" height="96"></canvas></button><button type="button" aria-label="Wow" aria-pressed="false"><canvas width="96" height="96"></canvas></button><button type="button" aria-label="Sleepy" aria-pressed="false"><canvas width="96" height="96"></canvas></button><button type="button" aria-label="Cat" aria-pressed="false"><canvas width="96" height="96"></canvas></button><button type="button" aria-label="Bear" aria-pressed="false"><canvas width="96" height="96"></canvas></button><button type="button" aria-label="Bunny" aria-pressed="false"><canvas width="96" height="96"></canvas></button><button type="button" aria-label="Ghost" aria-pressed="false"><canvas width="96" height="96"></canvas></button><button type="button" aria-label="Robot" aria-pressed="false"><canvas width="96" height="96"></canvas></button></div>
+ <h2>Give brow a try.</h2><p>Free and open source. For Macs with Apple silicon and macOS 26 or later.</p><div class="go"><a class="big get" href="https://github.com/brow-app/brow/releases" target="_blank" rel="noopener">Download for Mac</a><a class="big glass" href="https://github.com/brow-app/brow" target="_blank" rel="noopener">GitHub</a></div></div></section>
+
+<div id="after">
+ <section class="in" id="install"><h2>Opening it the first time</h2><p class="lead">brow isn’t signed with a paid Apple developer ID, so your Mac is careful with it the first time. Four short steps and you’re in.</p>
+  <ol class="steps">
+   <li><div class="pic" aria-hidden="true"><div class="drag"><img src="icon.svg" alt="" width="86" height="86"><svg viewBox="0 0 40 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h32M27 3l8 7-8 7"/></svg><div class="fold">A</div></div></div><h3>Drag it over</h3>Open the download and drag brow into Applications.</li>
+   <li><div class="pic" aria-hidden="true"><div class="box"><b>“brow” Not Opened</b><span class="on">Done</span><span>Move to Bin</span></div></div><h3>Click Done</h3>Open brow. Your Mac says it can’t check it. Click <strong>Done</strong>, not Move to Bin.</li>
+   <li><div class="pic" aria-hidden="true"><div class="box row"><b>“brow” was blocked</b><span>Open Anyway</span></div></div><h3>Open Anyway</h3>In System Settings › Privacy &amp; Security, scroll down and click <strong>Open Anyway</strong>. You only do this once.</li>
+   <li><div class="pic" aria-hidden="true"><div class="box"><b>brow wants to use your keychain</b><span class="on">Always Allow</span><span>Allow</span></div></div><h3>Always Allow</h3>Your Mac asks for its password, so brow can keep your sign-ins encrypted. Type it and click <strong>Always Allow</strong>. It won’t ask again until you install a new version.</li>
+  </ol></section>
+ <section class="in two">
+  <div><h2>Also in brow</h2><ul>
+   <li><strong>Little windows</strong> for links you click in other apps.</li>
+   <li><strong>Previews</strong> of your mail and calendar when you rest on their tab.</li>
+   <li><strong>Live folders</strong> that fill themselves with new posts or pull requests.</li>
+   <li><strong>Screenshots</strong> of a part, or of the whole page from top to bottom.</li>
+   <li><strong>Passwords</strong> that stay on your Mac, or none at all if you have your own manager.</li>
+   <li><strong>Your things from other browsers</strong>, and from Arc even Spaces and folders.</li></ul></div>
+  <div><h2>Good to know</h2><ul>
+   <li><strong>It’s early.</strong> brow is a personal project, so expect a bug here and there.</li>
+   <li><strong>No automatic updates.</strong> New versions are on GitHub.</li>
+   <li><strong>Netflix and other protected video</strong> may not play.</li>
+   <li><strong>No iCloud passkeys.</strong> Use your password on those sites.</li>
+   <li><strong>No Google services and no tracking.</strong> brow never phones home.</li>
+   <li><strong>Apple silicon only</strong>, with macOS 26 or later.</li></ul></div>
+ </section>
+ <footer><nav aria-label="Links"><a href="https://github.com/brow-app/brow" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/brow-app/brow/releases" target="_blank" rel="noopener">All versions</a><a href="https://github.com/brow-app/brow/issues" target="_blank" rel="noopener">Report a problem</a><a href="https://x.com/brow_app" target="_blank" rel="noopener">@brow_app</a></nav>
+ <p>brow is built on <a href="https://github.com/imputnet/helium" target="_blank" rel="noopener">Helium</a>, ungoogled-chromium and Chromium, with ideas and code from <a href="https://github.com/crabrowser/cra" target="_blank" rel="noopener">Cra</a> and <a href="https://github.com/ardia-browser/ardia" target="_blank" rel="noopener">Ardia</a>. It is an independent project, not made by or connected to The Browser Company, Helium or Google. Everything you saw was recorded in brow itself; only the websites are made up. GPL-3.0.</p></footer>
+</div>
+</main>
+<script>{
+// Change this with every release.
+const DMG='https://github.com/brow-app/brow/releases/download/v0.3.1/brow-0.3.1.dmg';
+const mac=/Mac/.test(navigator.platform)&&navigator.maxTouchPoints<2;
+for(const a of document.querySelectorAll('.get')){if(mac){a.href=DMG;a.removeAttribute('target')}else{a.href='https://github.com/brow-app/brow';if(a.classList.contains('big')){a.textContent='See it on GitHub';a.nextElementSibling.remove()}else{const u=document.querySelector('.hub');a.innerHTML=u.innerHTML;u.remove()}}
+ // the download starts, and the page shows how to open it
+ if(mac)a.addEventListener('click',()=>setTimeout(()=>document.getElementById('install').scrollIntoView(),500))}
+
+const C={"t":5.883,"c":[["acd2f2","9ebbf0"],["acd2f2","9ebbf0"],["acd2f2","9ebbf0"],["acd2f2","9ebbf0"],["acd2f2","9ebbf0"],["acd2f2","9ebbf0"],["acd2f2","9ebcf0"],["acd3f2","9ebcf0"],["add3f2","9ebcf0"],["add3f3","9ebbf1"],["add3f3","9ebbf1"],["add3ef","a0beee"],["b4ddda","a6d1da"],["b8e5c8","ace1cb"],["b8e5c8","ade1ca"],["b8e5c8","ade1ca"],["b8e5c8","ade1ca"],["b8e5c8","ade1ca"],["b8e5c8","ade1ca"],["b8e5c8","ade1ca"],["b8e5c8","ade1ca"],["b8e5c8","ade1ca"],["b8e5c8","ade1ca"],["b8e5c8","ade1ca"],["b8e5c8","ade1ca"],["bde4c7","b3e1c5"],["dae0ba","d0e3b1"],["efdbae","e9e39f"],["f1dcad","ebe39f"],["f1dcad","ebe49f"],["f1dcad","ebe49f"],["f1dcad","ebe49f"],["f1dcad","ebe49f"],["f1dcad","ebe49f"],["f1dcad","ebe49f"],["f1dcad","ebe49f"],["f1dcad","ebe49f"],["f1dcad","ebe49f"],["f1dcad","ebe49f"],["f1dcad","ebe4a0"],["f1d9ad","ede29f"],["f1d5ac","f1df9f"],["f0d4ad","f1de9f"],["f0d4ad","f1de9f"],["f0d4ad","f1de9f"],["f0d4ad","f1de9f"],["f0d4ad","f1de9f"],["f0d4ad","f1de9f"],["f0d4ad","f1de9f"],["f0d4ad","f1de9f"],["f0d4ad","f1de9f"],["f0d4ad","f1de9f"],["e6d5b9","e2daad"],["bfd4df","b4c6db"],["add3f3","9fbcf1"],["add3f3","9fbcf1"],["add3f3","9fbcf1"],["acd2f3","9ebcf1"],["acd2f2","9ebbf0"]]};
+const $=s=>document.querySelector(s),D=document.documentElement,still=matchMedia('(prefers-reduced-motion: reduce)');
+if(!still.matches)play();
+still.addEventListener('change',()=>location.reload());
+
+function play(){
+D.classList.add('play');
+const mix=(a,b,t)=>a+(b-a)*t,cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,sm=(a,b,v)=>{v=cl((v-a)/(b-a));return v*v*(3-2*v)},soft=(a,b,v)=>{v=cl((v-a)/(b-a));return v*v*v*(v*(6*v-15)+10)};
+const hx=c=>[0,2,4].map(i=>parseInt(c.replace('#','').substr(i,2),16)),mc=(a,b,t)=>a.map((v,i)=>mix(v,b[i],t)),rgb=c=>`rgb(${c.map(Math.round)})`;
+const lum=c=>(c[0]*.299+c[1]*.587+c[2]*.114)/255;
+const table=C.c.map(p=>p.map(hx)),tint=(t,i)=>{const x=cl(t*10,0,table.length-1),f=x|0;return mc(table[f][i],table[Math.min(f+1,table.length-1)][i],x-f)};
+const bar=$('.bar'),theme=$('meta[name=theme-color]'),search=$('#search'),root=D.style;let H=innerHeight;
+
+// The clips play by themselves while they are on the screen. They are only fetched when you come near them
+const small=Math.min(screen.width,screen.height)<700,vids=[...document.querySelectorAll('video')],of=n=>vids.find(v=>v.dataset.n===n);
+for(const v of vids){v.poster=`stills/first-${v.dataset.n}.webp`;v.muted=true;v.loop=v.dataset.n!=='search';v.disablePictureInPicture=true}
+const near=new IntersectionObserver(l=>{for(const e of l)if(e.isIntersecting){near.unobserve(e.target);e.target.src=`clips/${small?'s/':''}${e.target.dataset.n}.mp4`;e.target.preload='auto';e.target.load()}},{rootMargin:'120% 0px'});
+const seen=new IntersectionObserver(l=>{for(const e of l){const v=e.target;v.seen=e.intersectionRatio>=.4;
+  if(v.seen){if(v.ended)continue;v.play().catch(()=>{})}else{v.pause();
+   // "dark" starts over once it has left the screen completely
+   if(v===of('search')&&!e.isIntersecting&&v.currentTime>0){v.currentTime=0;search.classList.remove('on');ink()}}}},{threshold:[0,.4]});
+for(const v of vids){near.observe(v);if(v.dataset.n!=='colors')seen.observe(v)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)for(const v of vids)if(v.seen&&!v.ended)v.play().catch(()=>{})});
+const rise=new IntersectionObserver(l=>{for(const e of l)if(e.isIntersecting){e.target.classList.add('shown');rise.unobserve(e.target)}},{rootMargin:'0px 0px -22% 0px'});
+for(const f of document.querySelectorAll('.f'))rise.observe(f);
+
+// "dark" spreads over its section from where it was clicked. The dark layer has its own light copy of the headline
+const night=document.createElement('div'),copy=search.querySelector('.wrap').cloneNode(true);night.id='night';night.setAttribute('aria-hidden','true');copy.querySelector('video').remove();for(const e of copy.querySelectorAll('.rise'))e.classList.remove('rise');night.append(copy);search.prepend(night);
+of('search').addEventListener('timeupdate',()=>{const v=of('search');if(v.currentTime<3.85||search.classList.contains('on'))return;const r=v.getBoundingClientRect(),q=search.getBoundingClientRect();night.style.setProperty('--x',r.left+r.width*.392-q.left+'px');night.style.setProperty('--y',r.top+r.height*.364-q.top+'px');night.offsetWidth;search.classList.add('on');setTimeout(ink,450)});
+
+// The bar's text follows what is under it, and the browser takes the color at the top of the page
+const parts=[...document.querySelectorAll('.f'),$('#after')];let under_=null,last='';
+const color=h=>{if(h!==last)theme.content=last=h},css=e=>getComputedStyle(e).getPropertyValue('--c').trim();
+function ink(){const e=under_;const d=e&&(e.id==='library'||e.id==='end'||e.id==='after'||e===search&&search.classList.contains('on'));bar.classList.toggle('night_',!!d);D.classList.toggle('past',scrollY>H*.8);
+ if(e)color(e.id==='after'?'#141518':e===search?(d?'#3d4263':'#bfc7f3'):css(e))}
+{const o=new IntersectionObserver(l=>{for(const e of l){if(e.isIntersecting)under_=e.target;else if(under_===e.target&&e.boundingClientRect.top>0)under_=parts[parts.indexOf(e.target)-1]||null}ink()},{rootMargin:'-38px 0px -92% 0px'});for(const p of parts)o.observe(p)}
+
+// The opening, measured in screens: the face turns into the window, then the page scrolls on as usual
+const OPEN=.03,FULL=.88,HOLD=.96;
+const wide=matchMedia('(max-aspect-ratio:4/5)');let phone,W,SH,k,ox,oy;
+const M=[(1440-1180*.86)/2,204,.86],P0=[18,318,.62];
+const cam=()=>{const c=phone?P0:M;return[ox+c[0]*k,oy+c[1]*k,c[2]*k]};
+function size(){H=innerHeight;phone=wide.matches;const st=$('#stage');W=st.clientWidth;SH=st.clientHeight;k=phone?Math.min(W/390,SH/844):Math.min(W/1440,SH/900);ox=(W-(phone?390:1440)*k)/2;oy=phone?0:(SH-900*k)/2;D.style.setProperty('--k',k);D.style.setProperty('--ox',ox+'px');D.style.setProperty('--oy',oy+'px');face.setAttribute('viewBox',`0 0 ${W} ${SH}`);cur=-1;wake()}
+
+// The face, drawn on 800 x 800, and where each part of it goes in the window (1180 x 720)
+const face=$('.face'),NS='http://www.w3.org/2000/svg',mk=(t,a={})=>{const e=document.createElementNS(NS,t);for(const i in a)e.setAttribute(i,a[i]);return face.appendChild(e)};
+const line=()=>mk('path',{fill:'none','stroke-linecap':'round'}),P={left:line(),eye1:mk('rect'),eye2:mk('rect'),mouth:line(),right:line()};
+const [under,over]=document.querySelectorAll('.shell'),page=$('.page'),shade=$('.shade');
+const live={lift:0,wink:0,blink:0,ex:0,ey:0};
+function drawFace(t,f,w,look){
+ const U=f.d/800,ink=sm(.5,.98,t),A=(x,y)=>[x*U,y*U],B=(x,y)=>[x*w[2],y*w[2]],L=(p,q,t)=>[o[0]+mix(p[0],q[0],t),o[1]+mix(p[1],q[1],t)],white=look.white;
+ // the eyes and the left eyebrow go first, the mouth follows, and the raised eyebrow comes down last
+ const e=soft(.08,.76,t),m=soft(.14,.84,t),r=soft(.26,.95,t),swing=Math.sin(Math.PI*soft(0,.95,t))*150,h=soft(0,.82,t),pg=soft(.46,.97,t),q=1-sm(0,.3,t);
+ // everything is measured from the head's own corner, so nothing can leave it
+ const o=[mix(f.x,w[0],h),mix(f.y,w[1],h)];
+ const quad=(el,t,a,c,b,sw,a2,c2,b2,sw2,to)=>{const p=L(A(...a),B(...a2),t),m=L(A(...c),B(...c2),t),z=L(A(...b),B(...b2),t);el.setAttribute('d',`M${p}Q${m} ${z}`);el.setAttribute('stroke-width',mix(sw*U,sw2*w[2],t));el.setAttribute('stroke',rgb(mc(white,to,ink)))};
+ const rect=(el,x,X,WW,shut)=>{const hh=mix(112,10,shut),p=L(A(x+live.ex*q,320+(112-hh)/2+live.ey*q),B(X,92),e),s=(a,b)=>mix(a*U,b*w[2],e);for(const[k,v]of Object.entries({x:p[0],y:p[1],width:s(72,WW),height:s(hh,48),rx:s(Math.min(36,hh/2),10),fill:rgb(mc(white,look.tile,ink))}))el.setAttribute(k,v)};
+ const l=live.lift*q,ly=live.wink*q*22;
+ quad(P.left,e,[216,264+ly],[284,232+ly],[352,264+ly],60,[24,68],[130,68],[236,68],36,look.tile);
+ rect(P.eye1,252,6,57,cl(live.blink+live.wink)*q);rect(P.eye2,476,69,58,live.blink*q);
+ quad(P.mouth,m,[288,560],[400,606],[528,528],68,[24,500],[130,500],[236,500],36,look.tab);
+ // from level to raised
+ quad(P.right,r,[mix(448,432,l)+swing,mix(264,216,l)],[mix(516,532,l)+swing,mix(232,118,l)],[mix(584,608,l)+swing,mix(264,200,l)],60,[12,429],[105,429],[198,429],1.2,look.line);
+ const ww=mix(f.d,1180*w[2],h),hh=mix(f.d,720*w[2],h),rr=mix(f.d/2,17*w[2],soft(0,.8,t));
+ face.style.clipPath=t>0&&t<1?`inset(${o[1]}px ${W-o[0]-ww}px ${SH-o[1]-hh}px ${o[0]}px round ${rr}px)`:'';
+ for(const s of[under,over]){s.style.transform=`translate3d(${o[0]}px,${o[1]}px,0)`;s.style.width=ww+'px';s.style.height=hh+'px';s.style.borderRadius=rr+'px'}
+ under.style.overflow='visible';shade.style.background=rgb(mc([142,142,147],look.side,sm(.1,.9,t)));shade.style.boxShadow=`0 ${34*k}px ${80*k}px ${-10*k}px rgba(20,24,50,.3)`;
+ page.style.background=rgb(look.page);page.style.width=Math.max(0,ww-mix(ww,261*w[2],pg)-0)+'px';page.style.visibility=pg>.001?'':'hidden';
+}
+const day={white:[255,255,255],side:hx('a4c6f1'),tile:hx('9bbbe0'),tab:hx('d6dde9'),line:hx('6f86ab'),page:[255,255,255]};
+
+const win=$('.win'),first=of('colors'),hero=$('#hero'),said=$('#colors');
+const dark=matchMedia('(prefers-color-scheme: dark)'),START=()=>dark.matches?[hx('34363f'),hx('1b1c21')]:[hx('f3f4f7'),hx('d2d5dc')];
+const show=(el,o,y=0)=>{const v=o>.004;el.style.visibility=v?'visible':'hidden';if(v){el.style.opacity=o;el.style.transform=`translate3d(0,${y}px,0)`}};
+let ga='',gb='';
+function ground(inn){let a=tint(first.currentTime,0),b=tint(first.currentTime,1);const z=sm(.05,.8,inn);if(z<1){const h=START();a=mc(h[0],a,z);b=mc(h[1],b,z)}const x=rgb(a),y=rgb(b);if(x!==ga)root.setProperty('--a',ga=x);if(y!==gb)root.setProperty('--b',gb=y);
+ const d=lum(a)<.42?1:sm(.5,.3,lum(a))||0,i=rgb(mc([27,28,32],[245,246,249],d));if(i!==ground.i){ground.i=i;root.setProperty('--ink',i);root.setProperty('--inv',rgb(mc([255,255,255],[27,28,32],d)));root.setProperty('--g',mix(.38,.14,d))}
+ const n=performance.now();if(!under_&&(n-(ground.n||0)>250)){ground.n=n;color('#'+a.map(v=>Math.round(v).toString(16).padStart(2,'0')).join(''))}}
+function draw(p){
+ const f=phone?{x:ox+45*k,y:88*k,d:300*k}:{x:ox+726*k,y:oy+118*k,d:640*k},inn=cl((p-OPEN)/(FULL-OPEN)),c=cam(),real=sm(.93,1,inn);
+ win.style.visibility=real>0?'visible':'hidden';win.style.opacity=real;win.style.transform=`translate3d(${c[0]}px,${c[1]}px,0) scale(${c[2]})`;
+ const shell=inn<1;under.style.visibility=over.style.visibility=face.style.visibility=shell?'visible':'hidden';if(shell)drawFace(inn,f,c,day);else page.style.visibility='hidden';
+ ground(inn);show(hero,1-sm(.06,.3,p),-60*sm(.06,.45,p));const I=sm(FULL-.16,FULL+.08,p);show(said,I,(1-I)*28*k);
+}
+
+// Runs only while something moves
+let cur=-1,want=0,run=false,then=0,endOn=false;
+const M_={lift:[0,0,0],wink:[0,0,0],blink:[0,0,0],ex:[0,0,0],ey:[0,0,0]}; // where, how fast, where to
+function wake(){if(!run){run=true;then=performance.now();requestAnimationFrame(tick)}}
+function tick(now){const dt=Math.min(.05,(now-then)/1000||.016);then=now;want=cl(scrollY/H,0,HOLD);if(cur<0)cur=want;cur+=(want-cur)*(1-Math.exp(-dt*14));if(Math.abs(want-cur)<.0004)cur=want;
+ let busy=cur!==want;for(const n in M_){const m=M_[n],K=n==='lift'?150:n==='blink'?1500:260,Z=n==='lift'?13:n==='blink'?74:30;for(let i=0;i<4;i++){m[1]+=((m[2]-m[0])*K-m[1]*Z)*dt/4;m[0]+=m[1]*dt/4}if(Math.abs(m[2]-m[0])+Math.abs(m[1])*.02<.0015*(n[0]==='e'?30:1)){m[0]=m[2];m[1]=0}else busy=true;live[n]=m[0]}
+ 
+ // the first clip starts when the window is there, and the ground goes along with it
+ const on=cur>FULL-.06&&scrollY<H*(HOLD+.75)&&!document.hidden;if(on!==tick.on){tick.on=on;first.seen=on;if(on)first.play().catch(()=>{});else{first.pause();if(cur<FULL-.06&&first.readyState)first.currentTime=0}}
+ if(scrollY<H*(HOLD+1.2)){if(cur!==tick.p||busy)draw(cur);else if(on)ground(1);tick.p=cur}if(on&&!first.paused)busy=true;
+ if(endOn){eyes.style.transform=`translate(${live.ex}px,${live.ey}px)`;eyes.children[0].style.transform=`scaleY(${1-.91*cl(live.blink+live.wink)})`;eyes.children[1].style.transform=`scaleY(${1-.91*live.blink})`;
+  const l=live.lift,y=live.wink*22;flat.setAttribute('d',`M216 ${264+y}Q284 ${232+y} 352 ${264+y}`);up.setAttribute('d',`M${mix(448,432,l)} ${mix(264,216,l)}Q${mix(516,532,l)} ${mix(232,118,l)} ${mix(584,608,l)} ${mix(264,200,l)}`)}
+ if(endOn&&toy.step(dt))busy=true;
+ if(busy)requestAnimationFrame(tick);else run=false}
+const to=(n,v)=>{M_[n][2]=v;wake()},eyes=$('.eyes'),mini=$('.mini'),flat=$('.mini .flat'),up=$('.mini .up'),faceOn=()=>!document.hidden&&(endOn||want<.35);
+let raise=0;new IntersectionObserver(l=>{const on=l[0].isIntersecting;if(on===endOn)return;endOn=on;ink();
+ // it raises its eyebrow when you get there, like the first one
+ clearTimeout(raise);if(on){M_.lift=[0,0,0];wake();raise=setTimeout(()=>to('lift',1),650)}else M_.lift=[1,0,1]},{threshold:.5}).observe(mini);
+let bars=0;addEventListener('scroll',()=>{if(scrollY<H*2.9)wake();const b=scrollY>H*.8;if(b!==bars){bars=b;D.classList.toggle('past',b)}},{passive:true});addEventListener('resize',()=>{if(toy.melt){toy.fit();if(toy.on)toy.step(0)}if(innerWidth!==W||Math.abs(innerHeight-H)>120)size()});dark.addEventListener('change',()=>{cur=-1;wake()});
+// it looks at the pointer, blinks now and then, and winks when clicked
+addEventListener('pointermove',e=>{if(e.pointerType==='touch'||!faceOn())return;const r=(endOn?mini:under).getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2,l=Math.hypot(x,y)||1,s=Math.min(1,l/(r.width*.7));to('ex',x/l*20*s);to('ey',y/l*16*s)},{passive:true});
+const wink=()=>{to('wink',1);to('lift',1.25);setTimeout(()=>{to('wink',0);to('lift',1)},420)};
+$('#stage').addEventListener('click',e=>{if(endOn||!faceOn()||e.target.closest('a,button'))return;const r=under.getBoundingClientRect();if(Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)<=r.width/2)wink()});
+mini.querySelector('circle').addEventListener('click',wink);
+
+// The toy at the end: pick a face, and the big one melts into it and makes its little move
+const toyBox=$('.toy'),big=$('.goo'),row=$('.faces'),pics=[...row.children];
+const toy={melt:null,at:3,from:3,to:3,s:9,k:1,next:-1,on:false,
+ // true while something moves
+ step(dt){if(!this.on)return false;const rest=2.61;
+  if(this.next>=0){ // another one was picked meanwhile: hurry there, or calm down first
+   if(this.s<.86)this.s=Math.min(.86,this.s+dt*2.2);else if(this.s<rest&&this.k>0)this.k=Math.max(0,this.k-dt/.13);
+   if(this.s>=rest||this.s>=.86&&this.k===0||this.s===.86){this.from=this.to;this.to=this.next;this.next=-1;this.s=0;this.k=1}}
+  this.s+=dt;this.melt.draw(this.from,this.to,this.s,this.k,[live.ex/800,live.ey/800],live.blink);
+  if(this.s>=rest&&this.next<0){this.from=this.to;this.k=1;if(this.to===3){this.on=false;toyBox.classList.remove('melted')}return false}return true},
+ pick(i){if(!this.melt){this.early=i;return}pics.forEach((b,n)=>b.setAttribute('aria-pressed',n===i));const now=this.next>=0?this.next:this.to;
+  if(i===now){if(this.next<0)this.move();return}
+  if(!this.on){this.on=true;this.from=this.to=3;this.s=9;M_.wink=[0,0,0];M_.lift=[1,0,1]}this.fit();this.next=i;this.show();wake()},
+ // its move once more
+ move(){if(this.to===3&&!this.on)return wink();if(this.s>=2.61){this.fit();this.from=this.to;this.s=.86;this.k=1;wake()}},
+ fit(){const w=Math.round(mini.getBoundingClientRect().width*Math.min(4,devicePixelRatio||1));if(big.width!==w)big.width=big.height=w},
+ show(){this.step(0);toyBox.classList.add('melted')}};
+big.addEventListener('click',()=>toy.move());pics.forEach((b,i)=>b.addEventListener('click',()=>toy.pick(i)));
+new IntersectionObserver((l,o)=>{if(!l[0].isIntersecting)return;o.disconnect();const e=document.createElement('script'),none=()=>row.remove();e.src='melt.js';e.onerror=none;e.onload=()=>{let m=null;try{m=Melt(big)}catch(x){}if(!m)return none();
+ m.prepare(()=>{big.width=big.height=96;pics.forEach((b,i)=>{m.draw(i,i,9,1,[0,0],0);b.firstChild.getContext('2d').drawImage(big,0,0)});toy.melt=m;toy.fit();if(toy.early>=0)toy.pick(toy.early)})};document.head.append(e)},{rootMargin:'250% 0px'}).observe(row);
+(function blink(){setTimeout(()=>{if(faceOn()){to('blink',1);setTimeout(()=>to('blink',0),110)}blink()},3200+Math.random()*3600)})();
+$('.logo').addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:scrollY>H*4?'auto':'smooth'})});
+size();cur=want=cl(scrollY/H,0,HOLD);draw(cur);ink(); // the first picture, at once
+setTimeout(()=>to('lift',1),650);
+}
+}</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><!-- brow's logo (replaces Helium's). GPL-3.0 -->
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1f2f5"/><stop offset="1" stop-color="#d4d6dc"/></linearGradient></defs>
+<rect x="100" y="100" width="824" height="824" rx="185" fill="url(#g)"/>
+<path d="M288 686 C 340 560 470 470 586 462 C 650 458 715 485 760 530" fill="none" stroke="#2b2c31" stroke-width="72" stroke-linecap="round"/>
+</svg>
