@@ -137,10 +137,12 @@ footer{max-width:1180px;margin:auto;padding:0 max(24px,4vw) max(48px,env(safe-ar
 footer nav{display:flex;flex-wrap:wrap;gap:6px 26px;padding:22px 0 14px;border-top:1px solid rgba(255,255,255,.12)}footer nav a{color:#f5f6f9;text-decoration:none;min-height:44px;display:flex;align-items:center;font-size:16px}footer nav a:hover,#after p a:hover{text-decoration:underline}
 /* The Instagram capsule: empty inside; the logo has the colors, and the border lights up in two corners and glows a little outwards */
 .plug{display:flex;justify-content:center;padding-bottom:clamp(56px,6vw,80px)}
-.me{--h:0;--w:calc(105px + 45px*var(--h)) calc(58px + 14px*var(--h));--l:radial-gradient(var(--w) at var(--x1,16px) var(--y1,50px),#fd9a3e,#f2425f 42%,rgba(214,41,118,.55) 66%,transparent);--r:radial-gradient(var(--w) at var(--x2,calc(100% - 16px)) var(--y2,2px),#7a5cf0,#b040c8 42%,rgba(214,41,118,.55) 66%,transparent);position:relative;isolation:isolate;display:flex;align-items:center;gap:11px;height:52px;padding:0 24px 0 20px;border-radius:99px;text-decoration:none;color:#fff;font-size:17px;transition:transform .25s cubic-bezier(.2,.8,.2,1);-webkit-tap-highlight-color:transparent}
-.me::before,.me::after{content:"";position:absolute;border-radius:99px;pointer-events:none}
-.me::before{z-index:-2;inset:calc(-2px - 3px*var(--h));background:var(--l),var(--r);filter:blur(calc(9px + 6px*var(--h)));opacity:calc(.55 + .45*var(--h))}
-.me::after{z-index:-1;inset:0;border:1.5px solid transparent;background:linear-gradient(#141518 0 0) padding-box,var(--l) border-box,var(--r) border-box,linear-gradient(#3b3c43 0 0) border-box}
+.me{--h:0;--w:calc(105px + 45px*var(--h)) calc(58px + 14px*var(--h));--l:radial-gradient(var(--w) at var(--x1,16px) var(--y1,50px),#fd9a3e,#f2425f 42%,rgba(214,41,118,.55) 66%,transparent);--r:radial-gradient(var(--w) at var(--x2,calc(100% - 16px)) var(--y2,2px),#7a5cf0,#b040c8 42%,rgba(214,41,118,.55) 66%,transparent);position:relative;isolation:isolate;padding:44px;margin:-44px;pointer-events:none;outline:0;text-decoration:none;color:#fff;font-size:17px;transition:transform .25s cubic-bezier(.2,.8,.2,1);-webkit-tap-highlight-color:transparent}
+/* The glow stays inside the link's own box (44px of room all around): iPhones cut off a blur that sticks out of it */
+.me .cap{display:flex;align-items:center;gap:11px;height:52px;padding:0 24px 0 20px;border-radius:99px;pointer-events:auto}.me:focus-visible .cap{outline:2px solid #fff;outline-offset:4px}
+.me::before,.me::after{content:"";position:absolute;pointer-events:none}
+.me::before{z-index:-2;inset:0;box-sizing:border-box;padding:calc(42px - 3px*var(--h));border-radius:99px;background:var(--l),var(--r);background-origin:content-box;background-clip:content-box;filter:blur(calc(9px + 6px*var(--h)));opacity:calc(.55 + .45*var(--h))}
+.me::after{z-index:-1;inset:44px;border-radius:99px;border:1.5px solid transparent;background:linear-gradient(#141518 0 0) padding-box,var(--l) border-box,var(--r) border-box,linear-gradient(#3b3c43 0 0) border-box}
 .me svg{width:21px;height:21px;flex:none}.me b{font-weight:600}
 @media (hover:hover){.me:hover{transform:scale(1.03)}}.me:active{transform:scale(.97)}
 @media (prefers-reduced-motion:reduce){.me{transition:none}}
@@ -193,7 +195,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 26px;padding:22px 0 14px;border-t
    <li><strong>No Google services and no tracking.</strong> brow never phones home.</li>
    <li><strong>Apple silicon only</strong>, with macOS 26 or later.</li></ul></div>
  </section>
- <footer><div class="plug"><a class="me" href="https://www.instagram.com/efekaksa/" target="_blank" rel="noopener" aria-label="Made by @efekaksa, on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="ig" gradientUnits="userSpaceOnUse" x1="3" y1="24" x2="21" y2="0"><stop stop-color="#feda75"/><stop offset=".28" stop-color="#fa7e1e"/><stop offset=".6" stop-color="#e8357f"/><stop offset="1" stop-color="#b65be0"/></linearGradient></defs><g fill="none" stroke="url(#ig)" stroke-width="2.16"><rect x="1.08" y="1.08" width="21.84" height="21.84" rx="5.9"/><circle cx="12" cy="12" r="5.08"/></g><circle cx="18.41" cy="5.59" r="1.44" fill="#c95ad0"/></svg><span>Made by <b>@efekaksa</b></span></a></div>
+ <footer><div class="plug"><a class="me" href="https://www.instagram.com/efekaksa/" target="_blank" rel="noopener" aria-label="Made by @efekaksa, on Instagram"><span class="cap"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="ig" gradientUnits="userSpaceOnUse" x1="3" y1="24" x2="21" y2="0"><stop stop-color="#feda75"/><stop offset=".28" stop-color="#fa7e1e"/><stop offset=".6" stop-color="#e8357f"/><stop offset="1" stop-color="#b65be0"/></linearGradient></defs><g fill="none" stroke="url(#ig)" stroke-width="2.16"><rect x="1.08" y="1.08" width="21.84" height="21.84" rx="5.9"/><circle cx="12" cy="12" r="5.08"/></g><circle cx="18.41" cy="5.59" r="1.44" fill="#c95ad0"/></svg><span>Made by <b>@efekaksa</b></span></span></a></div>
  <nav aria-label="Links"><a href="https://github.com/brow-app/brow" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/brow-app/brow/releases" target="_blank" rel="noopener">All versions</a><a href="https://github.com/brow-app/brow/issues" target="_blank" rel="noopener">Report a problem</a><a href="https://x.com/brow_app" target="_blank" rel="noopener">@brow_app</a></nav>
  <p>brow is built on <a href="https://github.com/imputnet/helium" target="_blank" rel="noopener">Helium</a>, ungoogled-chromium and Chromium, with ideas and code from <a href="https://github.com/crabrowser/cra" target="_blank" rel="noopener">Cra</a> and <a href="https://github.com/ardia-browser/ardia" target="_blank" rel="noopener">Ardia</a>. It is an independent project, not made by or connected to The Browser Company, Helium or Google. Everything you saw was recorded in brow itself; only the websites are made up. GPL-3.0.</p></footer>
 </div>
@@ -246,10 +248,10 @@ const seen=new IntersectionObserver(l=>{for(const e of l){const v=e.target;v.see
 for(const v of vids){near.observe(v);if(v.dataset.n!=='colors')seen.observe(v)}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)for(const v of vids)if(v.seen&&!v.ended)v.play().catch(()=>{})});
 // The Instagram button: under the pointer its glow blooms and the two lights glide around the border; then they run on to their corners
-{const e=$('.me'),SPEED=.2;let on=0,h=0,hv=0,p=0,pv=0,home=0,last=0,id=0;
+{const e=$('.me'),cap=$('.me .cap'),SPEED=.2;let on=0,h=0,hv=0,p=0,pv=0,home=0,last=0,id=0;
  const at=(q,w,t)=>{const c=t/2,s=w-t,a=Math.PI*c,all=2*(s+a);let d=(((q%1+1)%1)*all+Math.asin(10/c)*c)%all; // from the bottom left, up and around
   if(d<a)return[c-c*Math.sin(d/c),c+c*Math.cos(d/c)];d-=a;if(d<s)return[c+d,0];d-=s;if(d<a)return[c+s+c*Math.sin(d/c),c-c*Math.cos(d/c)];return[c+s-(d-a),t]};
- const draw=()=>{const w=e.offsetWidth,t=e.offsetHeight,S=e.style;[[0,1],[.5,2]].forEach(([o,n])=>{const[x,y]=at(p+o,w,t);S.setProperty('--x'+n,x.toFixed(2)+'px');S.setProperty('--y'+n,y.toFixed(2)+'px')});S.setProperty('--h',h.toFixed(4))};
+ const draw=()=>{const w=cap.offsetWidth,t=cap.offsetHeight,S=e.style;[[0,1],[.5,2]].forEach(([o,n])=>{const[x,y]=at(p+o,w,t);S.setProperty('--x'+n,x.toFixed(2)+'px');S.setProperty('--y'+n,y.toFixed(2)+'px')});S.setProperty('--h',h.toFixed(4))};
  const step=now=>{let dt=Math.min(.034,(now-last)/1000||.016);last=now;for(let k=0;k<4;k++){const u=dt/4,w=on?9:6;hv+=((on-h)*w*w-2*w*hv)*u;h+=hv*u;
    if(on)pv+=(SPEED-pv)*(1-Math.exp(-3.5*u));else{pv+=((home-p)*16-8*pv)*u}p+=pv*u}
   if(still.matches){h=on;p=0}draw();
