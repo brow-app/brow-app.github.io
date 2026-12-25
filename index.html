@@ -135,7 +135,17 @@ html{scroll-behavior:auto}
 .two h2{font-size:clamp(28px,3.2vw,40px)!important}.two ul{padding:0;list-style:none;margin-top:22px}.two li{padding:14px 0;border-top:1px solid rgba(255,255,255,.12)}
 footer{max-width:1180px;margin:auto;padding:0 max(24px,4vw) max(48px,env(safe-area-inset-bottom));color:#9a9ca6;font-size:14.5px}
 footer nav{display:flex;flex-wrap:wrap;gap:6px 26px;padding:22px 0 14px;border-top:1px solid rgba(255,255,255,.12)}footer nav a{color:#f5f6f9;text-decoration:none;min-height:44px;display:flex;align-items:center;font-size:16px}footer nav a:hover,#after p a:hover{text-decoration:underline}
-footer .me{display:inline-flex;align-items:center;gap:9px;min-height:44px;margin-top:10px;color:inherit;text-decoration:none;font-size:16px}footer .me svg{width:18px;height:18px;color:#f5f6f9}footer .me b{color:#f5f6f9;font-weight:500}footer .me:hover b{text-decoration:underline}
+/* The capsule with Instagram's lights: a turning ring, and its glow on the ground */
+.plug{display:flex;justify-content:center;padding-bottom:clamp(56px,6vw,80px)}
+.me{position:relative;isolation:isolate;border-radius:99px;padding:2px;text-decoration:none;color:#fff;font-size:17px;transition:transform .25s cubic-bezier(.2,.8,.2,1);-webkit-tap-highlight-color:transparent}
+.me::before{content:"";position:absolute;z-index:-2;inset:4px -6px -8px;border-radius:99px;background:linear-gradient(90deg,#fdbb45,#f9563c 28%,#dd2a7b 52%,#9a34c4 76%,#515bd4);filter:blur(20px);opacity:.5;transition:opacity .3s}
+.me .ring{position:absolute;z-index:-1;inset:0;border-radius:99px;overflow:hidden}
+.me .ring::before{content:"";position:absolute;left:50%;top:50%;width:260px;height:260px;margin:-130px;background:conic-gradient(#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5,#962fbf,#d62976,#fa7e1e,#feda75);animation:lights 7s linear infinite paused}
+.me.lit .ring::before{animation-play-state:running}@keyframes lights{to{transform:rotate(1turn)}}
+.me .in-me{display:flex;align-items:center;gap:11px;height:52px;padding:0 24px 0 20px;border-radius:99px;background:radial-gradient(120% 170% at 0% 100%,rgba(250,126,30,.34),transparent 52%),radial-gradient(120% 170% at 100% 0%,rgba(120,60,210,.38),transparent 56%),#1c1a20}
+.me svg{width:22px;height:22px;flex:none}.me b{font-weight:600}
+@media (hover:hover){.me:hover{transform:scale(1.03)}.me:hover::before{opacity:.85}}.me:active{transform:scale(.97)}.me:active::before{opacity:.85}
+@media (prefers-reduced-motion:reduce){.me .ring::before{animation:none}.me{transition:none}}
 @media (max-width:760px){.steps,.two{grid-template-columns:minmax(0,1fr)}.steps{gap:38px}}
 </style>
 </head>
@@ -185,9 +195,9 @@ footer .me{display:inline-flex;align-items:center;gap:9px;min-height:44px;margin
    <li><strong>No Google services and no tracking.</strong> brow never phones home.</li>
    <li><strong>Apple silicon only</strong>, with macOS 26 or later.</li></ul></div>
  </section>
- <footer><nav aria-label="Links"><a href="https://github.com/brow-app/brow" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/brow-app/brow/releases" target="_blank" rel="noopener">All versions</a><a href="https://github.com/brow-app/brow/issues" target="_blank" rel="noopener">Report a problem</a><a href="https://x.com/brow_app" target="_blank" rel="noopener">@brow_app</a></nav>
- <p>brow is built on <a href="https://github.com/imputnet/helium" target="_blank" rel="noopener">Helium</a>, ungoogled-chromium and Chromium, with ideas and code from <a href="https://github.com/crabrowser/cra" target="_blank" rel="noopener">Cra</a> and <a href="https://github.com/ardia-browser/ardia" target="_blank" rel="noopener">Ardia</a>. It is an independent project, not made by or connected to The Browser Company, Helium or Google. Everything you saw was recorded in brow itself; only the websites are made up. GPL-3.0.</p>
- <a class="me" href="https://www.instagram.com/efekaksa/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.16"><rect x="1.08" y="1.08" width="21.84" height="21.84" rx="5.9"/><circle cx="12" cy="12" r="5.08"/></g><circle cx="18.41" cy="5.59" r="1.44" fill="currentColor"/></svg><span>Made by <b>@efekaksa</b></span></a></footer>
+ <footer><div class="plug"><a class="me" href="https://www.instagram.com/efekaksa/" target="_blank" rel="noopener" aria-label="Made by @efekaksa, on Instagram"><span class="ring"></span><span class="in-me"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="ig" gradientUnits="userSpaceOnUse" x1="3" y1="24" x2="21" y2="0"><stop stop-color="#feda75"/><stop offset=".28" stop-color="#fa7e1e"/><stop offset=".6" stop-color="#e8357f"/><stop offset="1" stop-color="#b65be0"/></linearGradient></defs><g fill="none" stroke="url(#ig)" stroke-width="2.16"><rect x="1.08" y="1.08" width="21.84" height="21.84" rx="5.9"/><circle cx="12" cy="12" r="5.08"/></g><circle cx="18.41" cy="5.59" r="1.44" fill="#c95ad0"/></svg><span>Made by <b>@efekaksa</b></span></span></a></div>
+ <nav aria-label="Links"><a href="https://github.com/brow-app/brow" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/brow-app/brow/releases" target="_blank" rel="noopener">All versions</a><a href="https://github.com/brow-app/brow/issues" target="_blank" rel="noopener">Report a problem</a><a href="https://x.com/brow_app" target="_blank" rel="noopener">@brow_app</a></nav>
+ <p>brow is built on <a href="https://github.com/imputnet/helium" target="_blank" rel="noopener">Helium</a>, ungoogled-chromium and Chromium, with ideas and code from <a href="https://github.com/crabrowser/cra" target="_blank" rel="noopener">Cra</a> and <a href="https://github.com/ardia-browser/ardia" target="_blank" rel="noopener">Ardia</a>. It is an independent project, not made by or connected to The Browser Company, Helium or Google. Everything you saw was recorded in brow itself; only the websites are made up. GPL-3.0.</p></footer>
 </div>
 </main>
 <script>{
@@ -237,6 +247,7 @@ const seen=new IntersectionObserver(l=>{for(const e of l){const v=e.target;v.see
    if(v===of('search')&&!e.isIntersecting&&v.currentTime>0){v.currentTime=0;search.classList.remove('on');ink()}}}},{threshold:[0,.4]});
 for(const v of vids){near.observe(v);if(v.dataset.n!=='colors')seen.observe(v)}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)for(const v of vids)if(v.seen&&!v.ended)v.play().catch(()=>{})});
+new IntersectionObserver(l=>l[l.length-1].target.classList.toggle('lit',l[l.length-1].isIntersecting)).observe($('.me'));
 const rise=new IntersectionObserver(l=>{for(const e of l)if(e.isIntersecting){e.target.classList.add('shown');rise.unobserve(e.target)}},{rootMargin:'0px 0px -22% 0px'});
 for(const f of document.querySelectorAll('.f'))rise.observe(f);
 
