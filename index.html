@@ -10,11 +10,11 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f3f4f7">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="canonical" href="https://brow-app.github.io/">
+<link rel="canonical" href="https://usebrow.app/">
 <meta property="og:title" content="brow">
 <meta property="og:description" content="A browser worth a second look. Calm, free and built on Helium, for your Mac.">
-<meta property="og:image" content="https://brow-app.github.io/share.png?07b06157">
-<meta property="og:url" content="https://brow-app.github.io/">
+<meta property="og:image" content="https://usebrow.app/share.png?07b06157">
+<meta property="og:url" content="https://usebrow.app/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@brow_app">
 <!-- brow's website. Copyright 2026 The brow Authors. GPL-3.0. No tracking, nothing loaded from anywhere else. -->
@@ -388,7 +388,7 @@ setTimeout(()=>document.querySelector('.pair').whole());
 function send(a){const nav=navigator,can=nav.share||nav.clipboard,top=a.classList.contains('dl');if(!top&&!a.classList.contains('big')||!can)return (a.closest('.go:not(:has(.log))')||a).remove();
  const e=document.createElement('button'),label=t=>{if(top)e.setAttribute('aria-label',t);else e.lastChild.data=t;e.classList.toggle('done',t=='Link copied')},name=nav.share?'Send to your Mac':'Copy the link';let back=0;e.type='button';e.className=top?'dl glass send':'big';
  e.innerHTML='<svg class="mac" viewBox="4.5 2 27 27" aria-hidden="true"><g class="lap"><path d="M14 9.800H12a2.600 2.600 0 0 0-2.600 2.600V19.600a2.600 2.600 0 0 0 2.600 2.600H24a2.600 2.600 0 0 0 2.600-2.600V12.400a2.600 2.600 0 0 0-2.600-2.600H22M6.600 26.200H29.400"/><path class="k" d="M14.300 16.200l2.600 2.600L21.700 13.700"/></g><path class="s" d="M18 4.800V17.300M14.300 13.800L18 17.500l3.700-3.700"/></svg> ';label(name);
- e.addEventListener('animationend',v=>{if(v.target.matches('.s'))e.classList.remove('drop')});e.addEventListener('click',()=>{e.classList.remove('drop');void e.offsetWidth;e.classList.add('drop');const l={title:'brow, a calm browser for your Mac',url:'https://brow-app.github.io/'};if(nav.share)nav.share(l).catch(()=>{});else nav.clipboard.writeText(l.url).then(()=>{label('Link copied');clearTimeout(back);back=setTimeout(label,1800,name)},()=>{})});a.replaceWith(e)}
+ e.addEventListener('animationend',v=>{if(v.target.matches('.s'))e.classList.remove('drop')});e.addEventListener('click',()=>{e.classList.remove('drop');void e.offsetWidth;e.classList.add('drop');const l={title:'brow, a calm browser for your Mac',url:'https://usebrow.app/'};if(nav.share)nav.share(l).catch(()=>{});else nav.clipboard.writeText(l.url).then(()=>{label('Link copied');clearTimeout(back);back=setTimeout(label,1800,name)},()=>{})});a.replaceWith(e)}
 for(const a of document.querySelectorAll('.get')){if(mac){a.href=DMG;a.removeAttribute('target')}else send(a)
  // the download starts, and the page shows how to open it
  if(mac)a.addEventListener('click',()=>setTimeout(steps,620))}
